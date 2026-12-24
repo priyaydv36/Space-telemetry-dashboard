@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Telemetry Monitoring Dashboard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><h1>Space telemetry monitor</h1><p id="link">Connecting…</p></header>
+  <p id="alert" role="status">Waiting for data</p>
+  <main id="channels"></main>
+  <section>
+    <h2>Warning limits</h2>
+    <form id="limits"><div id="fields"></div><button>Save limits</button> <span id="saved"></span></form>
+  </section>
+  <section>
+    <h2>History</h2>
+    <label>Period <select id="minutes">
+      <option value="15">Last 15 minutes</option><option value="60" selected>Last hour</option>
+      <option value="1440">Last 24 hours</option><option value="10080">Last 7 days</option>
+    </select></label>
+    <label><input type="checkbox" id="only"> Out-of-limit only</label>
+    <a id="export" href="/export.csv">Download CSV</a>
+    <p>Shows the newest 100 matches. The CSV has all of them.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Temperature (°C)</th><th>Voltage (V)</th><th>Battery (%)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
